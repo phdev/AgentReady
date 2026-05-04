@@ -1,0 +1,17 @@
+# AccelGraph SDK LLM Entry Points
+
+Canonical path for coding agents:
+
+1. Read `skill/SKILL.md`.
+2. Read `docs-v2-agent-ready/context-budget.md`.
+3. Follow `docs-v2-agent-ready/quickstart.md`.
+4. Use only APIs in `docs-v2-agent-ready/api-reference.md`.
+5. Use `docs-v2-agent-ready/troubleshooting.md` if tests fail.
+
+Validation:
+
+```sh
+npm run test:nvidia-style
+```
+
+This is a fictional SDK case study and not an official NVIDIA assessment.

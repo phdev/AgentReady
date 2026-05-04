@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+weather-widget/
+runs/demo_runs/
+__pycache__/
+*.pyc
+.DS_Store

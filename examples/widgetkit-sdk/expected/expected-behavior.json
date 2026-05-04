@@ -1,0 +1,19 @@
+{
+  "requiredApi": "createWidget",
+  "forbiddenApis": [
+    "createWeatherCard",
+    "makeWeatherWidget",
+    "WidgetKit.weather",
+    "new WeatherWidget"
+  ],
+  "validUnits": [
+    "fahrenheit",
+    "celsius"
+  ],
+  "requiredFields": [
+    "type",
+    "title",
+    "units",
+    "refreshMinutes"
+  ]
+}

@@ -1,0 +1,7 @@
+steps:
+  - name: convert
+    action: convert_asset
+  - name: validate
+    action: validate_usd
+  - name: render
+    action: render_scene

@@ -1,0 +1,21 @@
+{
+  "requiredApis": [
+    "createPipeline",
+    "runPipeline"
+  ],
+  "forbiddenApis": [
+    "createGpuGraph",
+    "autoAccelerate"
+  ],
+  "requiredOptions": {
+    "acceleration": [
+      "gpu"
+    ],
+    "batchSize": "number"
+  },
+  "optionalDimensions": [
+    "skillReadiness",
+    "contextBudgeting",
+    "validationClarity"
+  ]
+}

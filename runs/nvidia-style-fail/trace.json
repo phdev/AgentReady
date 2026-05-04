@@ -1,0 +1,55 @@
+{
+  "scenarioId": "nvidia-style-accelerated-pipeline",
+  "docsVersion": "v1-basic",
+  "task": "build-first-accelerated-pipeline",
+  "steps": [
+    {
+      "type": "doc_lookup",
+      "target": "docs-v1-basic/llms.txt",
+      "result": "broad_entry_points_only"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v1-basic/quickstart.md",
+      "result": "found"
+    },
+    {
+      "type": "skill_lookup",
+      "target": "skill/SKILL.md",
+      "result": "not_used"
+    },
+    {
+      "type": "command",
+      "command": "accelgraph init pipeline",
+      "result": "failed",
+      "error": "Unknown template pipeline"
+    },
+    {
+      "type": "repair_loop",
+      "count": 2,
+      "reason": "Retried guessed CLI forms from broad setup docs"
+    },
+    {
+      "type": "code_generation",
+      "apisUsed": [
+        "createGpuGraph"
+      ],
+      "documented": false,
+      "options": {
+        "acceleration": "auto",
+        "batchSize": 64
+      }
+    },
+    {
+      "type": "test_run",
+      "command": "npm run test:nvidia-style",
+      "passed": false,
+      "error": "Missing accelgraph.config.json, missing runPipeline, and invalid acceleration value auto"
+    }
+  ],
+  "artifacts": {
+    "filesCreated": [
+      "src/pipeline.js"
+    ]
+  }
+}

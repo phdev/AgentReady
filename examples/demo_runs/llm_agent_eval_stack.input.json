@@ -1,0 +1,29 @@
+{
+  "acceptance": {
+    "min_pass_rate": 1
+  },
+  "app_name": "Support Copilot",
+  "iteration": {
+    "max_loops": 2
+  },
+  "target_model": "provider-neutral-chat-model",
+  "tasks": [
+    {
+      "expected_keywords": [
+        "refund",
+        "policy"
+      ],
+      "id": "refund-policy-answer",
+      "prompt": "Answer a customer asking whether their order qualifies for a refund."
+    },
+    {
+      "expected_keywords": [
+        "handoff",
+        "priority"
+      ],
+      "id": "urgent-ticket-triage",
+      "prompt": "Classify an urgent enterprise ticket and decide whether to hand off."
+    }
+  ]
+}
+

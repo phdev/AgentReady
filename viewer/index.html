@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgentReady AX Report Viewer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --ink: #17202a;
+        --muted: #5d6b7a;
+        --line: #d8dee6;
+        --pass: #147a50;
+        --pass-bg: #e4f4ec;
+        --fail: #b42318;
+        --fail-bg: #fde8e5;
+        --partial: #8a5a00;
+        --partial-bg: #fff2cc;
+        --mixed: #255f85;
+        --mixed-bg: #e4f0f7;
+        --accent: #255f85;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      header {
+        margin-bottom: 28px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 1.05;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        margin-bottom: 12px;
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .thesis {
+        max-width: 780px;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card,
+      .section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .section {
+        margin-top: 18px;
+        padding: 20px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .pill.pass {
+        color: var(--pass);
+        background: var(--pass-bg);
+      }
+
+      .pill.fail {
+        color: var(--fail);
+        background: var(--fail-bg);
+      }
+
+      .pill.mixed {
+        color: var(--mixed);
+        background: var(--mixed-bg);
+      }
+
+      .score {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-top: 2px;
+      }
+
+      .description {
+        color: var(--muted);
+        margin: 0 0 14px;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 14px;
+      }
+
+      .links a {
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 650;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+        text-align: left;
+      }
+
+      th:last-child,
+      td:last-child {
+        text-align: right;
+      }
+
+      .result {
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+
+      .result.pass {
+        color: var(--pass);
+      }
+
+      .result.fail {
+        color: var(--fail);
+      }
+
+      .result.partial {
+        color: var(--partial);
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      ul,
+      ol {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .comparison {
+        border-left: 4px solid var(--accent);
+        padding-left: 14px;
+      }
+
+      @media (max-width: 840px) {
+        .grid,
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="title">AgentReady AX Validation Harness</h1>
+        <p class="thesis" id="thesis"></p>
+      </header>
+
+      <section class="grid" id="runCards" aria-label="Run summaries"></section>
+
+      <section class="section">
+        <h2>Before/After Comparison</h2>
+        <div id="comparison"></div>
+      </section>
+    </main>
+
+    <script>
+      const resultLabel = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+
+      function renderList(items, emptyText) {
+        if (!items.length) {
+          return `<p class="muted">${emptyText}</p>`;
+        }
+
+        return `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      }
+
+      function renderRun(run) {
+        const status = run.resultLabel || resultLabel(run.overallResult);
+        const scoreText = run.scoreLabel || (run.maxScore ? `${run.score}/${run.maxScore}` : run.score);
+        const rows = run.scorecard
+          .map((item) => `
+            <tr>
+              <td>${item.dimension}</td>
+              <td class="result ${item.result}">${resultLabel(item.result)}</td>
+            </tr>
+          `)
+          .join("");
+
+        return `
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>${run.name}</h2>
+                <p class="score">${run.scenario} · ${scoreText}</p>
+              </div>
+              <span class="pill ${run.overallResult}">${status}</span>
+            </div>
+
+            ${run.description ? `<p class="description">${run.description}</p>` : ""}
+            ${run.links?.length ? `
+              <div class="links">
+                ${run.links.map((link) => `<a href="${link.href}">${link.label}</a>`).join("")}
+              </div>
+            ` : ""}
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+
+            <div class="detail-grid" style="margin-top: 18px;">
+              <div>
+                <h3>Observed Failures</h3>
+                ${renderList(run.observedFailures, "No observed failures.")}
+              </div>
+              <div>
+                <h3>Likely AX Causes</h3>
+                ${renderList(run.likelyAXCauses, "No causes identified.")}
+              </div>
+              <div>
+                <h3>Recommended Fixes</h3>
+                ${renderList(run.recommendedFixes, "No fixes needed.")}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      async function loadReport() {
+        const response = await fetch("./report-data.json");
+        const data = await response.json();
+
+        document.getElementById("title").textContent = data.title;
+        document.getElementById("thesis").textContent = data.thesis;
+        document.getElementById("runCards").innerHTML = (data.examples || data.runs).map(renderRun).join("");
+        document.getElementById("comparison").innerHTML = data.comparisons
+          .map((comparison) => `
+            <div class="comparison">
+              <h3>${comparison.title}</h3>
+              <p class="muted">${comparison.before} → ${comparison.after}</p>
+              ${renderList(comparison.highlights, "No comparison available.")}
+            </div>
+          `)
+          .join("");
+      }
+
+      loadReport().catch((error) => {
+        document.getElementById("runCards").innerHTML = `
+          <article class="card">
+            <h2>Report data unavailable</h2>
+            <p class="muted">${error.message}</p>
+          </article>
+        `;
+      });
+    </script>
+  </body>
+</html>

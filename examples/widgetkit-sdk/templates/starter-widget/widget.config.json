@@ -1,0 +1,5 @@
+{
+  "name": "weather-widget",
+  "sdk": "widgetkit",
+  "entry": "src/widget.js"
+}

@@ -1,0 +1,9 @@
+steps:
+  - name: scaffold
+    action: scaffold_app
+  - name: validate
+    action: validate_inputs
+  - name: smoke_tests
+    action: run_multimodal_smoke_tests
+  - name: package
+    action: package_app

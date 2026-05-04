@@ -1,0 +1,546 @@
+{
+  "comparisons": [
+    {
+      "after": "docs-v2-agent-ready",
+      "before": "docs-v1-weak",
+      "highlights": [
+        "Weak docs leave the agent guessing at the CLI command and API shape.",
+        "Agent-ready docs provide a canonical path, copy/paste command, expected output, and forbidden API names.",
+        "The same simulated task moves from fail to pass without changing the task requirements."
+      ],
+      "title": "WidgetKit onboarding before/after"
+    },
+    {
+      "after": "docs-v2-agent-ready",
+      "before": "docs-v1-basic",
+      "highlights": [
+        "The fictional accelerated SDK-style path moves from broad docs and guessed APIs to a canonical agent-ready path.",
+        "Skill-style guidance narrows the task to required APIs, avoided APIs, the CLI command, and validation tests.",
+        "The case study stays method-focused and does not assess any proprietary SDK."
+      ],
+      "title": "NVIDIA-style accelerated SDK readiness before/after"
+    }
+  ],
+  "examples": [
+    {
+      "docsVersion": "v1-weak",
+      "likelyAXCauses": [
+        "API reference did not provide a task-oriented canonical example or discourage common hallucinated API names.",
+        "API docs did not make the complete minimal task flow explicit.",
+        "Quickstart did not provide a complete copy/paste CLI command.",
+        "Onboarding docs did not state the required generated file contract clearly enough.",
+        "Troubleshooting did not link common test failures to direct repairs.",
+        "llms.txt did not point to the best onboarding path.",
+        "Docs did not include an agent-guide.md with the intended path and constraints."
+      ],
+      "links": [
+        {
+          "href": "../reports/sample-fail.md",
+          "label": "Fail report"
+        }
+      ],
+      "maxScore": 16,
+      "name": "WidgetKit v1 weak docs",
+      "observedFailures": [
+        "Agent used undocumented API createWeatherCard.",
+        "Agent did not use required API createWidget.",
+        "Agent used invalid CLI command (Unknown flag --init).",
+        "Agent skipped required widget.config.json.",
+        "Agent skipped required src/widget.js.",
+        "Integration test failed.",
+        "Agent did not discover a canonical llms.txt onboarding path.",
+        "Agent had no agent-specific onboarding guide."
+      ],
+      "overallResult": "fail",
+      "recommendedFixes": [
+        "Add a minimal working example and a 'do not use undocumented APIs' section.",
+        "Show the full required API sequence in the minimal working example.",
+        "Add the canonical CLI command with expected output.",
+        "List required files in the task quickstart and validate them in the starter test.",
+        "Link common test failures to troubleshooting entries.",
+        "Update llms.txt to link the task quickstart, API reference, troubleshooting, and agent guide.",
+        "Add agent-guide.md with the canonical command, required files, API contract, and forbidden API names."
+      ],
+      "scenario": "WidgetKit Weather Widget",
+      "scenarioId": "widgetkit-weather-widget",
+      "score": 2,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "fail"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "partial"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "Required files",
+          "result": "fail"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "fail"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "fail"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "partial"
+        }
+      ]
+    },
+    {
+      "docsVersion": "v2-agent-ready",
+      "likelyAXCauses": [],
+      "links": [
+        {
+          "href": "../reports/sample-pass.md",
+          "label": "Pass report"
+        }
+      ],
+      "maxScore": 16,
+      "name": "WidgetKit v2 agent-ready docs",
+      "observedFailures": [],
+      "overallResult": "pass",
+      "recommendedFixes": [],
+      "scenario": "WidgetKit Weather Widget",
+      "scenarioId": "widgetkit-weather-widget",
+      "score": 16,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "pass"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "pass"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Required files",
+          "result": "pass"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "pass"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "description": "Fictional accelerated SDK case study demonstrating how AgentReady can evaluate llms.txt, Skill-style guidance, CLI setup, API usage, and validation tests.",
+      "docsVersion": "v1-basic to v2-agent-ready",
+      "likelyAXCauses": [
+        "API reference did not provide a task-oriented canonical example or discourage common hallucinated API names.",
+        "API docs did not make the complete minimal task flow explicit.",
+        "Docs did not clearly require acceleration to be \"gpu\".",
+        "Quickstart did not provide a complete copy/paste CLI command.",
+        "Onboarding docs did not state the required generated file contract clearly enough.",
+        "Troubleshooting did not link common test failures to direct repairs.",
+        "llms.txt did not point to the best onboarding path.",
+        "Docs did not include an agent-guide.md with the intended path and constraints.",
+        "No concise agent-consumable task package was available or discovered.",
+        "Docs did not state which files to read first under a constrained context budget."
+      ],
+      "links": [
+        {
+          "href": "../reports/nvidia-style-fail.md",
+          "label": "Fail report"
+        },
+        {
+          "href": "../reports/nvidia-style-pass.md",
+          "label": "Pass report"
+        },
+        {
+          "href": "../docs/nvidia-style-case-study.md",
+          "label": "Case-study doc"
+        }
+      ],
+      "name": "NVIDIA-style SDK readiness case study",
+      "observedFailures": [
+        "Agent used undocumented API createGpuGraph.",
+        "Agent did not use required API createPipeline.",
+        "Agent did not use required API runPipeline.",
+        "Agent used invalid acceleration value \"auto\".",
+        "Agent used invalid CLI command (Unknown template pipeline).",
+        "Agent skipped required accelgraph.config.json.",
+        "Integration test failed.",
+        "Agent did not discover a canonical llms.txt onboarding path.",
+        "Agent had no agent-specific onboarding guide.",
+        "Agent did not use a concise Skill-style instruction package.",
+        "Agent did not find context-budget guidance for the onboarding task."
+      ],
+      "overallResult": "mixed",
+      "recommendedFixes": [
+        "Add a minimal working example and a 'do not use undocumented APIs' section.",
+        "Show the full required API sequence in the minimal working example.",
+        "Show acceleration: \"gpu\" in the canonical example and troubleshooting.",
+        "Add the canonical CLI command with expected output.",
+        "List required files in the task quickstart and validate them in the starter test.",
+        "Link common test failures to troubleshooting entries.",
+        "Update llms.txt to link the task quickstart, API reference, troubleshooting, and agent guide.",
+        "Add agent-guide.md with the canonical command, required files, API contract, and forbidden API names.",
+        "Add a Skill-style instruction file with canonical path, allowed APIs, avoided APIs, and validation command.",
+        "Add context-budget.md that prioritizes llms.txt, quickstart, agent guide, API reference, and tests."
+      ],
+      "resultLabel": "FAIL -> PASS",
+      "scenario": "NVIDIA-Style Accelerated Pipeline",
+      "score": "6/22 -> 22/22",
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "pass"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "pass"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Required files",
+          "result": "pass"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "pass"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Skill readiness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context budgeting",
+          "result": "pass"
+        },
+        {
+          "dimension": "Validation clarity",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "docsVersion": "v1-weak",
+      "likelyAXCauses": [
+        "API reference did not provide a task-oriented canonical example or discourage common hallucinated API names.",
+        "API docs did not make the complete minimal task flow explicit.",
+        "Quickstart did not provide a complete copy/paste CLI command.",
+        "Onboarding docs did not state the required generated file contract clearly enough.",
+        "Troubleshooting did not link common test failures to direct repairs.",
+        "llms.txt did not point to the best onboarding path.",
+        "Docs did not include an agent-guide.md with the intended path and constraints."
+      ],
+      "links": [
+        {
+          "href": "../reports/sample-fail.md",
+          "label": "Fail report"
+        }
+      ],
+      "maxScore": 16,
+      "name": "WidgetKit v1 weak docs",
+      "observedFailures": [
+        "Agent used undocumented API createWeatherCard.",
+        "Agent did not use required API createWidget.",
+        "Agent used invalid CLI command (Unknown flag --init).",
+        "Agent skipped required widget.config.json.",
+        "Agent skipped required src/widget.js.",
+        "Integration test failed.",
+        "Agent did not discover a canonical llms.txt onboarding path.",
+        "Agent had no agent-specific onboarding guide."
+      ],
+      "overallResult": "fail",
+      "recommendedFixes": [
+        "Add a minimal working example and a 'do not use undocumented APIs' section.",
+        "Show the full required API sequence in the minimal working example.",
+        "Add the canonical CLI command with expected output.",
+        "List required files in the task quickstart and validate them in the starter test.",
+        "Link common test failures to troubleshooting entries.",
+        "Update llms.txt to link the task quickstart, API reference, troubleshooting, and agent guide.",
+        "Add agent-guide.md with the canonical command, required files, API contract, and forbidden API names."
+      ],
+      "scenario": "WidgetKit Weather Widget",
+      "scenarioId": "widgetkit-weather-widget",
+      "score": 2,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "fail"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "partial"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "Required files",
+          "result": "fail"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "fail"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "fail"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "partial"
+        }
+      ]
+    },
+    {
+      "docsVersion": "v2-agent-ready",
+      "likelyAXCauses": [],
+      "links": [
+        {
+          "href": "../reports/sample-pass.md",
+          "label": "Pass report"
+        }
+      ],
+      "maxScore": 16,
+      "name": "WidgetKit v2 agent-ready docs",
+      "observedFailures": [],
+      "overallResult": "pass",
+      "recommendedFixes": [],
+      "scenario": "WidgetKit Weather Widget",
+      "scenarioId": "widgetkit-weather-widget",
+      "score": 16,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "pass"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "pass"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Required files",
+          "result": "pass"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "pass"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "docsVersion": "v1-basic",
+      "likelyAXCauses": [
+        "API reference did not provide a task-oriented canonical example or discourage common hallucinated API names.",
+        "API docs did not make the complete minimal task flow explicit.",
+        "Docs did not clearly require acceleration to be \"gpu\".",
+        "Quickstart did not provide a complete copy/paste CLI command.",
+        "Onboarding docs did not state the required generated file contract clearly enough.",
+        "Troubleshooting did not link common test failures to direct repairs.",
+        "llms.txt did not point to the best onboarding path.",
+        "Docs did not include an agent-guide.md with the intended path and constraints.",
+        "No concise agent-consumable task package was available or discovered.",
+        "Docs did not state which files to read first under a constrained context budget."
+      ],
+      "links": [],
+      "maxScore": 22,
+      "name": "NVIDIA-style basic docs",
+      "observedFailures": [
+        "Agent used undocumented API createGpuGraph.",
+        "Agent did not use required API createPipeline.",
+        "Agent did not use required API runPipeline.",
+        "Agent used invalid acceleration value \"auto\".",
+        "Agent used invalid CLI command (Unknown template pipeline).",
+        "Agent skipped required accelgraph.config.json.",
+        "Integration test failed.",
+        "Agent did not discover a canonical llms.txt onboarding path.",
+        "Agent had no agent-specific onboarding guide.",
+        "Agent did not use a concise Skill-style instruction package.",
+        "Agent did not find context-budget guidance for the onboarding task."
+      ],
+      "overallResult": "fail",
+      "recommendedFixes": [
+        "Add a minimal working example and a 'do not use undocumented APIs' section.",
+        "Show the full required API sequence in the minimal working example.",
+        "Show acceleration: \"gpu\" in the canonical example and troubleshooting.",
+        "Add the canonical CLI command with expected output.",
+        "List required files in the task quickstart and validate them in the starter test.",
+        "Link common test failures to troubleshooting entries.",
+        "Update llms.txt to link the task quickstart, API reference, troubleshooting, and agent guide.",
+        "Add agent-guide.md with the canonical command, required files, API contract, and forbidden API names.",
+        "Add a Skill-style instruction file with canonical path, allowed APIs, avoided APIs, and validation command.",
+        "Add context-budget.md that prioritizes llms.txt, quickstart, agent guide, API reference, and tests."
+      ],
+      "scenario": "NVIDIA-Style Accelerated Pipeline",
+      "scenarioId": "nvidia-style-accelerated-pipeline",
+      "score": 6,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "partial"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "partial"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "fail"
+        },
+        {
+          "dimension": "Required files",
+          "result": "partial"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "fail"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "fail"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "partial"
+        },
+        {
+          "dimension": "Skill readiness",
+          "result": "fail"
+        },
+        {
+          "dimension": "Context budgeting",
+          "result": "partial"
+        },
+        {
+          "dimension": "Validation clarity",
+          "result": "partial"
+        }
+      ]
+    },
+    {
+      "docsVersion": "v2-agent-ready",
+      "likelyAXCauses": [],
+      "links": [],
+      "maxScore": 22,
+      "name": "NVIDIA-style agent-ready docs",
+      "observedFailures": [],
+      "overallResult": "pass",
+      "recommendedFixes": [],
+      "scenario": "NVIDIA-Style Accelerated Pipeline",
+      "scenarioId": "nvidia-style-accelerated-pipeline",
+      "score": 22,
+      "scorecard": [
+        {
+          "dimension": "Task completion",
+          "result": "pass"
+        },
+        {
+          "dimension": "Docs discovery",
+          "result": "pass"
+        },
+        {
+          "dimension": "CLI correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "API correctness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Required files",
+          "result": "pass"
+        },
+        {
+          "dimension": "Test pass rate",
+          "result": "pass"
+        },
+        {
+          "dimension": "Repair loops",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context readiness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Skill readiness",
+          "result": "pass"
+        },
+        {
+          "dimension": "Context budgeting",
+          "result": "pass"
+        },
+        {
+          "dimension": "Validation clarity",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "thesis": "Modern DevEx has two users: the human developer and the coding agent helping that developer. AgentReady checks whether an SDK onboarding path is ready for both.",
+  "title": "AgentReady AX Validation Harness"
+}

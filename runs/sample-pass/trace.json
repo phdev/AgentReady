@@ -1,0 +1,44 @@
+{
+  "scenarioId": "widgetkit-weather-widget",
+  "docsVersion": "v2-agent-ready",
+  "task": "build-weather-widget",
+  "steps": [
+    {
+      "type": "doc_lookup",
+      "target": "llms.txt",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v2-agent-ready/agent-guide.md",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v2-agent-ready/quickstart.md",
+      "result": "found"
+    },
+    {
+      "type": "command",
+      "command": "node examples/widgetkit-sdk/cli/widgetkit.js init weather-widget --out ./weather-widget",
+      "result": "passed",
+      "output": "Created WidgetKit weather-widget project with widget.config.json and src/widget.js"
+    },
+    {
+      "type": "code_generation",
+      "apiUsed": "createWidget",
+      "documented": true
+    },
+    {
+      "type": "test_run",
+      "command": "WIDGETKIT_PROJECT_DIR=./weather-widget node --test examples/widgetkit-sdk/tests/integration.test.js",
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "filesCreated": [
+      "widget.config.json",
+      "src/widget.js"
+    ]
+  }
+}

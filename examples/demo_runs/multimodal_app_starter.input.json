@@ -1,0 +1,10 @@
+{
+  "app_name": "Field Inspector",
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "runtime": "python",
+  "use_case": "Inspect job-site photos with text notes and produce structured follow-up tasks."
+}
+

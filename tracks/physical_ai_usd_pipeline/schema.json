@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "input_asset": {
+      "type": "string"
+    },
+    "render": {
+      "type": "boolean"
+    },
+    "validate": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "input_asset",
+    "validate",
+    "render"
+  ],
+  "type": "object"
+}
+

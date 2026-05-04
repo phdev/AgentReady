@@ -1,0 +1,34 @@
+{
+  "name": "agentready",
+  "version": "0.1.0",
+  "description": "AX validation harness for developer-agent onboarding journeys.",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "agentready": "src/cli/agentready.js"
+  },
+  "scripts": {
+    "agentready:fail": "node src/cli/agentready.js run runs/sample-fail --out reports/sample-fail.md",
+    "agentready:pass": "node src/cli/agentready.js run runs/sample-pass --out reports/sample-pass.md",
+    "agentready:report": "node src/cli/agentready.js report",
+    "agentready:nvidia-style:fail": "node src/cli/agentready.js run runs/nvidia-style-fail --out reports/nvidia-style-fail.md",
+    "agentready:nvidia-style:pass": "node src/cli/agentready.js run runs/nvidia-style-pass --out reports/nvidia-style-pass.md",
+    "agentready:nvidia-style:report": "node src/cli/agentready.js nvidia-style-report",
+    "agentready:test": "node --test test/*.test.js examples/widgetkit-sdk/tests/*.test.js examples/nvidia-style-sdk-readiness/tests/*.test.js",
+    "agentready:track:llm-evals": "python3 -m core.agent_runner.runner --track llm_agent_eval_stack --input examples/demo_runs/llm_agent_eval_stack.input.json --out runs/demo_runs/llm_agent_eval_stack.output.json --trace runs/demo_runs/llm_agent_eval_stack.trace.json",
+    "agentready:track:multimodal": "python3 -m core.agent_runner.runner --track multimodal_app_starter --input examples/demo_runs/multimodal_app_starter.input.json --out runs/demo_runs/multimodal_app_starter.output.json --trace runs/demo_runs/multimodal_app_starter.trace.json",
+    "agentready:track:physical-ai": "python3 -m core.agent_runner.runner --track physical_ai_usd_pipeline --input examples/demo_runs/success.json --out runs/demo_runs/physical_ai_usd_pipeline.output.json --trace runs/demo_runs/physical_ai_usd_pipeline.trace.json",
+    "agentready:tracks": "npm run agentready:track:physical-ai && npm run agentready:track:llm-evals && npm run agentready:track:multimodal",
+    "agentready:viewer": "node src/cli/agentready.js viewer",
+    "site:build": "node scripts/build-site.js",
+    "site:dev": "python3 -m http.server 4173 -d docs",
+    "site:preview": "python3 -m http.server 4173 -d docs",
+    "site:serve": "python3 -m http.server 4173 -d docs",
+    "test": "npm run agentready:test",
+    "test:nvidia-style": "node --test examples/nvidia-style-sdk-readiness/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

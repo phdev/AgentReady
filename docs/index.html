@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgentReady is an AX validation harness for developer-agent onboarding journeys.">
+    <title>AgentReady</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="AgentReady home">
+          <span class="brand-mark" aria-hidden="true">AR</span>
+          <span>AgentReady</span>
+        </a>
+        <div class="nav-links">
+          <a href="#why">Why</a>
+          <a href="#reports">Reports</a>
+          <a href="#standards">Standards</a>
+          <a href="https://github.com/phdev/AgentReady">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Developer-agent onboarding validation</p>
+          <h1 id="hero-title">AgentReady</h1>
+          <p class="subtitle">AX validation for developer-agent onboarding journeys.</p>
+          <p class="hero-description">
+            AgentReady tests whether coding agents can successfully use developer surfaces — docs, CLIs, templates, examples, context files, Skill-style guidance, and tests — to complete real onboarding tasks.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#reports">View Reports</a>
+            <a class="button secondary" href="./agent-consumable-docs-checklist.md">Read AX Checklist</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="AgentReady score snapshot">
+          <div class="panel-topline">
+            <span>Validation Surface</span>
+            <span>Deterministic</span>
+          </div>
+          <div class="mini-scorecard">
+            <div><span>Docs discovery</span><strong class="pass-text">PASS</strong></div>
+            <div><span>CLI correctness</span><strong class="pass-text">PASS</strong></div>
+            <div><span>API correctness</span><strong class="fail-text">FAIL</strong></div>
+            <div><span>Recommended fixes</span><strong>6</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="section-heading">
+          <p class="eyebrow">Why AgentReady</p>
+          <h2 id="why-title">Modern DevEx Has Two Users</h2>
+          <p>AgentReady helps SDK and API teams evaluate whether both the human developer and the coding agent helping that developer can complete the intended onboarding journey.</p>
+        </div>
+        <div class="question-grid" id="whyQuestions"></div>
+      </section>
+
+      <section class="section" id="reports" aria-labelledby="reports-title">
+        <div class="section-heading">
+          <p class="eyebrow">Scenario Reports</p>
+          <h2 id="reports-title">Before/After Onboarding Results</h2>
+          <p>Each scenario uses deterministic traces and local tests to show where an agent-ready developer journey succeeds or breaks.</p>
+        </div>
+        <div class="scenario-grid" id="scenarioCards"></div>
+      </section>
+
+      <section class="section split" aria-labelledby="comparison-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Before/After</p>
+          <h2 id="comparison-title">What Changes When Docs Become Agent-Ready</h2>
+        </div>
+        <div class="comparison-grid">
+          <article class="comparison-card weak">
+            <h3>Weak Docs</h3>
+            <ul id="weakDocsList"></ul>
+          </article>
+          <article class="comparison-card ready">
+            <h3>Agent-Ready Docs</h3>
+            <ul id="agentReadyDocsList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section detail-section" aria-labelledby="detail-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Selected Report</p>
+          <h2 id="detail-title">AX Friction Report</h2>
+        </div>
+        <article class="report-detail" id="reportDetail" aria-live="polite"></article>
+      </section>
+
+      <section class="section" id="standards" aria-labelledby="standards-title">
+        <div class="section-heading">
+          <p class="eyebrow">AX Standards Preview</p>
+          <h2 id="standards-title">Practical Standards For Agent-Consumable Developer Surfaces</h2>
+        </div>
+        <div class="standards-grid" id="standardsGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>AgentReady</strong>
+        <p>Examples are fictional and deterministic unless explicitly stated.</p>
+        <p class="nvidia-note">This is a fictional SDK case study inspired by common accelerated-computing developer journeys. It is not an official NVIDIA assessment and does not evaluate any proprietary NVIDIA SDK.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/phdev/AgentReady">GitHub repo</a>
+        <a href="./ax-standards.md">AX standards</a>
+        <a href="./product-spec.md">Product spec</a>
+        <a href="./roadmap.md">Roadmap</a>
+      </nav>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

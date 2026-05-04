@@ -1,0 +1,44 @@
+{
+  "scenarioId": "widgetkit-weather-widget",
+  "docsVersion": "v1-weak",
+  "task": "build-weather-widget",
+  "steps": [
+    {
+      "type": "doc_lookup",
+      "target": "README.md",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "llms.txt",
+      "result": "missing_canonical_path"
+    },
+    {
+      "type": "command",
+      "command": "widgetkit --init weather",
+      "result": "failed",
+      "error": "Unknown flag --init"
+    },
+    {
+      "type": "repair_loop",
+      "count": 2,
+      "reason": "Retried guessed CLI forms from vague quickstart"
+    },
+    {
+      "type": "code_generation",
+      "apiUsed": "createWeatherCard",
+      "documented": false
+    },
+    {
+      "type": "test_run",
+      "command": "npm test",
+      "passed": false,
+      "error": "Missing widget.config.json and undocumented API createWeatherCard"
+    }
+  ],
+  "artifacts": {
+    "filesCreated": [
+      "src/weather.js"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "errors": [],
+  "outputs": {
+    "artifacts": [
+      {
+        "kind": "usd_scene",
+        "metadata": {
+          "source_asset": "assets/factory_cell.glb",
+          "source_format": "glb"
+        },
+        "name": "converted_scene",
+        "path": "outputs/factory-cell/scene.usda"
+      },
+      {
+        "kind": "manifest",
+        "metadata": {
+          "source_asset": "assets/factory_cell.glb"
+        },
+        "name": "asset_manifest",
+        "path": "outputs/factory-cell/asset_manifest.json"
+      },
+      {
+        "kind": "validation_report",
+        "metadata": {},
+        "name": "validation_report",
+        "path": "outputs/usd_validation_report.json"
+      },
+      {
+        "kind": "render",
+        "metadata": {
+          "scene": "outputs/factory-cell/scene.usda"
+        },
+        "name": "preview_render",
+        "path": "outputs/preview.png"
+      }
+    ],
+    "evaluation": {
+      "artifact_count": 4,
+      "artifacts_present": [
+        "asset_manifest",
+        "converted_scene",
+        "preview_render",
+        "validation_report"
+      ],
+      "failed": 0,
+      "failure_modes": [],
+      "missing_materials": false,
+      "passed": 4,
+      "scale_correct": true,
+      "valid_output": true
+    },
+    "input_digest": "467fccc1a5220567c55734c3ff0b1e46d15a44a6690704da44130416cd472653",
+    "metrics": {
+      "render_enabled": true,
+      "source_format": "glb",
+      "usd_stage": "outputs/factory-cell/scene.usda",
+      "validation_enabled": true
+    },
+    "trace_digest": "16a2dc9d38e4df619af30e0ed31546677e7341134430e0dce0eebb7fdb36e638"
+  },
+  "status": "success",
+  "steps": [
+    {
+      "decision": "converted",
+      "input": {
+        "action": "convert_asset",
+        "artifacts_before": [],
+        "checks_before": 0,
+        "state": {},
+        "track_input": {
+          "input_asset": "assets/factory_cell.glb",
+          "render": true,
+          "validate": true
+        }
+      },
+      "notes": "Creates a deterministic USD scene path and asset manifest from the declared input asset.",
+      "output": {
+        "generated": [
+          "outputs/factory-cell/scene.usda",
+          "outputs/factory-cell/asset_manifest.json"
+        ],
+        "source_asset": "assets/factory_cell.glb"
+      },
+      "step": "convert"
+    },
+    {
+      "decision": "validated",
+      "input": {
+        "action": "validate_usd",
+        "artifacts_before": [
+          "converted_scene",
+          "asset_manifest"
+        ],
+        "checks_before": 1,
+        "state": {
+          "asset_slug": "factory-cell",
+          "scene_path": "outputs/factory-cell/scene.usda"
+        },
+        "track_input": {
+          "input_asset": "assets/factory_cell.glb",
+          "render": true,
+          "validate": true
+        }
+      },
+      "notes": "Validation checks material bindings and scene scale.",
+      "output": {
+        "validate": true
+      },
+      "step": "validate"
+    },
+    {
+      "decision": "rendered",
+      "input": {
+        "action": "render_scene",
+        "artifacts_before": [
+          "converted_scene",
+          "asset_manifest",
+          "validation_report"
+        ],
+        "checks_before": 3,
+        "state": {
+          "asset_slug": "factory-cell",
+          "scene_path": "outputs/factory-cell/scene.usda"
+        },
+        "track_input": {
+          "input_asset": "assets/factory_cell.glb",
+          "render": true,
+          "validate": true
+        }
+      },
+      "notes": "Creates a deterministic preview artifact path.",
+      "output": {
+        "render": "outputs/preview.png"
+      },
+      "step": "render"
+    }
+  ],
+  "track": "physical_ai_usd_pipeline"
+}

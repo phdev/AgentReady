@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "app_name": {
+      "type": "string"
+    },
+    "modalities": {
+      "items": {
+        "enum": [
+          "audio",
+          "image",
+          "text",
+          "video"
+        ],
+        "type": "string"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "runtime": {
+      "enum": [
+        "node",
+        "python",
+        "web"
+      ],
+      "type": "string"
+    },
+    "use_case": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "app_name",
+    "use_case",
+    "runtime",
+    "modalities"
+  ],
+  "type": "object"
+}

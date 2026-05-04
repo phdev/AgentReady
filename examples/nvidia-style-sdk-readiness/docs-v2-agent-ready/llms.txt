@@ -1,0 +1,10 @@
+# AccelGraph LLM Entry Points
+
+Canonical onboarding path:
+
+1. Read `../../llms.txt`.
+2. Read `../../skill/SKILL.md`.
+3. Follow `context-budget.md`.
+4. Run the CLI command in `quickstart.md`.
+5. Use only APIs from `api-reference.md`.
+6. Run `npm run test:nvidia-style`.

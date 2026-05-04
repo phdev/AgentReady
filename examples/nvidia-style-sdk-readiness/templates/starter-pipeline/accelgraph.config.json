@@ -1,0 +1,5 @@
+{
+  "name": "first-accelerated-pipeline",
+  "sdk": "accelgraph",
+  "entry": "src/pipeline.js"
+}

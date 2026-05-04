@@ -1,0 +1,14 @@
+# WidgetKit LLM Entry Points
+
+Canonical path:
+
+1. Read `agent-guide.md`.
+2. Follow `quickstart.md`.
+3. Use only APIs in `api-reference.md`.
+4. Use `troubleshooting.md` for failed commands or tests.
+
+Validation command:
+
+```sh
+WIDGETKIT_PROJECT_DIR=./weather-widget node --test examples/widgetkit-sdk/tests/integration.test.js
+```

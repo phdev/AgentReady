@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "min_pass_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_pass_rate"
+      ],
+      "type": "object"
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "iteration": {
+      "additionalProperties": false,
+      "properties": {
+        "max_loops": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_loops"
+      ],
+      "type": "object"
+    },
+    "target_model": {
+      "type": "string"
+    },
+    "tasks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "prompt",
+          "expected_keywords"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "app_name",
+    "target_model",
+    "tasks",
+    "acceptance",
+    "iteration"
+  ],
+  "type": "object"
+}
+

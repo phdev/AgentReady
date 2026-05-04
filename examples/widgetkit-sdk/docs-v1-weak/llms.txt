@@ -1,0 +1,9 @@
+# WidgetKit LLM Entry Points
+
+General docs:
+
+- `quickstart.md`
+- `api-reference.md`
+- `troubleshooting.md`
+
+Start with the general quickstart and inspect the API reference if needed.

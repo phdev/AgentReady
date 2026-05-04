@@ -1,0 +1,14 @@
+# WidgetKit LLM Entry Points
+
+Canonical path for coding agents:
+
+1. Read `docs-v2-agent-ready/agent-guide.md`.
+2. Follow `docs-v2-agent-ready/quickstart.md`.
+3. Use only the API documented in `docs-v2-agent-ready/api-reference.md`.
+4. If tests fail, read `docs-v2-agent-ready/troubleshooting.md`.
+
+Weak-docs comparison path:
+
+- `docs-v1-weak/quickstart.md`
+- `docs-v1-weak/api-reference.md`
+- `docs-v1-weak/troubleshooting.md`

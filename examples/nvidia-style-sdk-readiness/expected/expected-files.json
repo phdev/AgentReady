@@ -1,0 +1,6 @@
+{
+  "requiredFiles": [
+    "accelgraph.config.json",
+    "src/pipeline.js"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "scenarioId": "nvidia-style-accelerated-pipeline",
+  "docsVersion": "v2-agent-ready",
+  "task": "build-first-accelerated-pipeline",
+  "steps": [
+    {
+      "type": "doc_lookup",
+      "target": "examples/nvidia-style-sdk-readiness/llms.txt",
+      "result": "found"
+    },
+    {
+      "type": "skill_lookup",
+      "target": "skill/SKILL.md",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v2-agent-ready/context-budget.md",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v2-agent-ready/agent-guide.md",
+      "result": "found"
+    },
+    {
+      "type": "doc_lookup",
+      "target": "docs-v2-agent-ready/quickstart.md",
+      "result": "found"
+    },
+    {
+      "type": "command",
+      "command": "node examples/nvidia-style-sdk-readiness/cli/accelgraph.js init starter-pipeline",
+      "result": "passed",
+      "output": "Created AccelGraph starter pipeline at accelgraph-pipeline\nFiles: accelgraph.config.json, src/pipeline.js"
+    },
+    {
+      "type": "code_generation",
+      "apisUsed": [
+        "createPipeline",
+        "runPipeline"
+      ],
+      "documented": true,
+      "options": {
+        "acceleration": "gpu",
+        "batchSize": 32
+      }
+    },
+    {
+      "type": "test_run",
+      "command": "npm run test:nvidia-style",
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "filesCreated": [
+      "accelgraph.config.json",
+      "src/pipeline.js"
+    ]
+  }
+}

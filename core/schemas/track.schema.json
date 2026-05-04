@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AgentReady track schema files are strict JSON Schemas for track input.",
+  "properties": {
+    "additionalProperties": {
+      "type": "boolean"
+    },
+    "properties": {
+      "type": "object"
+    },
+    "required": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "type": {
+      "enum": [
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "required",
+    "properties",
+    "additionalProperties"
+  ],
+  "type": "object"
+}
